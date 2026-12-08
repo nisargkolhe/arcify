@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { initFavoritesPlaceholder, HIDE_PLACEHOLDER_CLASS } from '../../favorites-placeholder.js';
+import { initFavoritesPlaceholder, watchFavoritesPlaceholderSetting, HIDE_PLACEHOLDER_CLASS } from '../../favorites-placeholder.js';
 
 function fakeContainer() {
     const classes = new Set();
@@ -76,4 +76,15 @@ test('ignores unrelated changes and other storage areas', async () => {
     assert.equal(container.classList.contains(HIDE_PLACEHOLDER_CLASS), false);
     chromeApi.emit({ showFavoritesPlaceholder: { newValue: false } }, 'local');
     assert.equal(container.classList.contains(HIDE_PLACEHOLDER_CLASS), false);
+});
+
+test('watchFavoritesPlaceholderSetting reports sync changes to the setting', () => {
+    const chromeApi = fakeChrome();
+    const seen = [];
+    watchFavoritesPlaceholderSetting(value => seen.push(value), chromeApi);
+    chromeApi.emit({ showFavoritesPlaceholder: { newValue: false } }, 'sync');
+    chromeApi.emit({ invertTabOrder: { newValue: false } }, 'sync');
+    chromeApi.emit({ showFavoritesPlaceholder: { newValue: false } }, 'local');
+    chromeApi.emit({ showFavoritesPlaceholder: {} }, 'sync');
+    assert.deepEqual(seen, [false, true]);
 });

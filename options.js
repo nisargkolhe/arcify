@@ -15,6 +15,7 @@
 import { Utils } from './utils.js';
 import { LocalStorage } from './localstorage.js';
 import { Logger } from './logger.js';
+import { watchFavoritesPlaceholderSetting } from './favorites-placeholder.js';
 
 // Default color values (must be 6-digit hex for color picker compatibility)
 const DEFAULT_COLORS = {
@@ -271,4 +272,10 @@ document.addEventListener('DOMContentLoaded', () => {
   restoreOptions();
   setupAdvancedOptions();
   setupAutoSave();
+  // The sidebar's close button can turn the hint off while this page is open;
+  // keep the toggle in step so the next save does not write the stale value back.
+  watchFavoritesPlaceholderSetting(show => {
+    const checkbox = document.getElementById('showFavoritesPlaceholder');
+    if (checkbox) checkbox.checked = show;
+  });
 });
