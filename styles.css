@@ -1921,7 +1921,7 @@ h3 {
 }
 
 /* User turned the favorites hint off; wins over the inline display the drag code sets */
-#pinnedFavicons.hide-placeholder .pinned-placeholder-container {
+.pinned-favicons.hide-placeholder .pinned-placeholder-container {
     display: none !important;
 }
 
