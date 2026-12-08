@@ -1920,6 +1920,11 @@ h3 {
     transition: background-color 0.2s ease;
 }
 
+/* User turned the favorites hint off; wins over the inline display the drag code sets */
+.pinned-favicons.hide-placeholder .pinned-placeholder-container {
+    display: none !important;
+}
+
 /* Drag-over styles for empty drop zones */
 .pinned-placeholder-container.drag-over {
     background-color: rgba(139, 179, 243, 0.1);
