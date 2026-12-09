@@ -1184,6 +1184,9 @@ describe('Space Management', () => {
       const row = `.space.active .tab[data-tab-id="${tabId}"]`;
       await sidebarPage.waitForSelector(row);
       await sidebarPage.$eval(row, el => el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true })));
+      // The menu opens after async bookmark lookups, so wait for the item
+      await sidebarPage.waitForFunction(() =>
+        [...document.querySelectorAll('.context-menu-item')].some(el => el.textContent === 'Pin Tab'), { polling: 50 });
       await sidebarPage.evaluate(() => {
         [...document.querySelectorAll('.context-menu-item')].find(el => el.textContent === 'Pin Tab').click();
       });
