@@ -33,6 +33,7 @@ import { FOLDER_CLOSED_ICON, FOLDER_CLOSED_DOTS_ICON, FOLDER_OPEN_ICON, SPLIT_VI
 import { getContextTabIds, getTabSelectionRange } from './tab-selection.js';
 import { LocalStorage } from './localstorage.js';
 import { Utils } from './utils.js';
+import { initFavoritesPlaceholder } from './favorites-placeholder.js';
 import {
     setupDOMElements,
     showSpaceNameInput,
@@ -688,14 +689,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     setupQuickPinListener(moveTabToSpace, moveTabToPinned, moveTabToTemp, activeSpaceId, setActiveSpace, activatePinnedTabByURL);
 
     // Tab navigation listener
-    // Add event listener for placeholder close button
-    const closePlaceholderBtn = document.querySelector('.placeholder-close-btn');
-    const placeholderContainer = document.querySelector('.pinned-placeholder-container');
-    if (closePlaceholderBtn && placeholderContainer) {
-        closePlaceholderBtn.addEventListener('click', () => {
-            placeholderContainer.style.display = 'none';
-        });
-    }
+    // Favorites hint: follows the saved setting; the close button turns it off
+    initFavoritesPlaceholder({
+        container: document.getElementById('pinnedFavicons'),
+        closeButton: document.querySelector('.placeholder-close-btn')
+    }).catch(error => Logger.error('Could not set up the favorites hint:', error));
 
     // --- Space Switching with Trackpad Swipe and Mouse Side Buttons ---
     let isSwiping = false;
